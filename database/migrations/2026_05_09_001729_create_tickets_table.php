@@ -18,7 +18,7 @@ return new class extends Migration
             $table->date('date');
             $table->integer('status');
             $table->foreignId('device_id')->constrained();
-            $table->ForeignId('ticket_id')->constrained();
+            $table->ForeignId('user_id')->constrained();
             $table->timestamps();
         });
     }

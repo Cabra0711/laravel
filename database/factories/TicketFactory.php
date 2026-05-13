@@ -2,9 +2,11 @@
 
 namespace Database\Factories;
 
+use App\Models\Device;
 use App\Models\Ticket;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use App\TIcketStatus;
+use App;
 
 /**
  * @extends Factory<Ticket>
@@ -21,7 +23,10 @@ class TicketFactory extends Factory
         return [
             'title' => fake()->sentence(4),
             'description' => fake()->paragraph(),
-            'status' => fake()->randomElement(TicketStatus::cases()),
+            'date' => now(), // La fecha del reporte
+            'status' => fake()->randomElement(TIcketStatus::cases()),
+            'user_id' => App\Models\User::factory(),
+            'device_id' => Device::factory(),
         ];
     }
 }
